@@ -31,9 +31,10 @@ namespace gaseous_signature_parser.classes.parsers
             // parse platform
             // Newer HackHash DATs give the platform code in <comment>; older ones only have it in <name>
             string? platformCode = xmlHeader?.SelectSingleNode("comment")?.InnerText.Trim();
+            string[] headerNameParts = signatureObject.Name.Split('(');
             string platformName = !string.IsNullOrEmpty(platformCode)
                 ? platformCode
-                : signatureObject.Name.Split('(').Last().TrimEnd(')');
+                : headerNameParts[headerNameParts.Length - 1].TrimEnd(')');
 
             // get machines
             signatureObject.Games = new List<RomSignatureObject.Game>();
